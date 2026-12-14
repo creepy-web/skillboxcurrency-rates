@@ -17,12 +17,16 @@ def test_db(tmp_path, monkeypatch):
 
 def read_rows(path):
     with sqlite3.connect(path) as conn:
-        return conn.execute("SELECT id, currency, rate, fetched_at FROM rates").fetchall()
+        return conn.execute(
+            "SELECT id, currency, rate, fetched_at FROM rates"
+        ).fetchall()
 
 
 def test_init_db_creates_table(test_db):
     with sqlite3.connect(test_db) as conn:
-        tables = conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        tables = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'"
+        ).fetchall()
     assert ("rates",) in tables
 
 
@@ -63,7 +67,9 @@ def test_save_rate_edge_cases(test_db, rate):
 
 
 def test_save_rate_database_connection_error(capsys):
-    with patch("db.sqlite3.connect", side_effect=sqlite3.OperationalError("нет соединения")):
+    with patch(
+        "db.sqlite3.connect", side_effect=sqlite3.OperationalError("нет соединения")
+    ):
         db.save_rate(1, "USD", 90.5)
     assert "Ошибка сохранения курса" in capsys.readouterr().out
 
@@ -133,6 +139,8 @@ def test_get_saved_rate_sql_injection_protection(test_db):
 
 
 def test_get_saved_rate_database_connection_error(capsys):
-    with patch("db.sqlite3.connect", side_effect=sqlite3.OperationalError("нет соединения")):
+    with patch(
+        "db.sqlite3.connect", side_effect=sqlite3.OperationalError("нет соединения")
+    ):
         assert db.get_saved_rate("USD") == 0.0
     assert "Ошибка чтения курса" in capsys.readouterr().out

@@ -18,6 +18,7 @@ def make_app():
 
 # calculate_loan
 
+
 def test_calculate_loan_success():
     app = make_app()
     CurrencyConverterApp.calculate_loan(app)
@@ -43,6 +44,7 @@ def test_calculate_loan_non_numeric_input():
 
 
 # convert
+
 
 def test_convert_success():
     app = make_app()
@@ -70,6 +72,7 @@ def test_convert_exception():
 
 
 # update_db
+
 
 def test_update_db_success():
     app = make_app()

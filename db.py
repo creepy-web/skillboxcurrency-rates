@@ -8,16 +8,14 @@ def init_db() -> None:
     """Создаёт таблицу курсов, если её ещё нет."""
     try:
         with sqlite3.connect(DB_NAME) as conn:
-            conn.execute(
-                """
+            conn.execute("""
                 CREATE TABLE IF NOT EXISTS rates (
                     id INTEGER PRIMARY KEY,
                     currency TEXT NOT NULL,
                     rate REAL NOT NULL,
                     fetched_at TEXT NOT NULL
                 )
-                """
-            )
+                """)
     except sqlite3.Error as e:
         print(f"Ошибка инициализации БД: {e}")
 

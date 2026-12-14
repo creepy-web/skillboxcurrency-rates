@@ -37,11 +37,19 @@ class CurrencyConverterApp(tk.Tk):
         main.columnconfigure(1, weight=1)
 
         # Блок кредита
-        ttk.Label(main, text="Сумма кредита (₽):").grid(row=0, column=0, sticky="w", pady=3)
-        ttk.Entry(main, textvariable=self.loan_var).grid(row=0, column=1, sticky="ew", pady=3)
+        ttk.Label(main, text="Сумма кредита (₽):").grid(
+            row=0, column=0, sticky="w", pady=3
+        )
+        ttk.Entry(main, textvariable=self.loan_var).grid(
+            row=0, column=1, sticky="ew", pady=3
+        )
 
-        ttk.Label(main, text="Срок (месяцев):").grid(row=1, column=0, sticky="w", pady=3)
-        ttk.Entry(main, textvariable=self.loan_time_var).grid(row=1, column=1, sticky="ew", pady=3)
+        ttk.Label(main, text="Срок (месяцев):").grid(
+            row=1, column=0, sticky="w", pady=3
+        )
+        ttk.Entry(main, textvariable=self.loan_time_var).grid(
+            row=1, column=1, sticky="ew", pady=3
+        )
 
         ttk.Label(main, text="Процентная ставка (% годовых):").grid(
             row=2, column=0, sticky="w", pady=3
@@ -64,11 +72,19 @@ class CurrencyConverterApp(tk.Tk):
         ttk.Separator(main).grid(row=7, column=0, columnspan=2, sticky="ew", pady=10)
 
         # Блок конвертации
-        ttk.Label(main, text="Начальная валюта:").grid(row=8, column=0, sticky="w", pady=3)
-        ttk.Label(main, textvariable=self.base_var).grid(row=8, column=1, sticky="w", pady=3)
+        ttk.Label(main, text="Начальная валюта:").grid(
+            row=8, column=0, sticky="w", pady=3
+        )
+        ttk.Label(main, textvariable=self.base_var).grid(
+            row=8, column=1, sticky="w", pady=3
+        )
 
-        ttk.Label(main, text="Конвертировать в:").grid(row=9, column=0, sticky="w", pady=3)
-        self.target_entry = ttk.Combobox(main, textvariable=self.target_var, state="readonly")
+        ttk.Label(main, text="Конвертировать в:").grid(
+            row=9, column=0, sticky="w", pady=3
+        )
+        self.target_entry = ttk.Combobox(
+            main, textvariable=self.target_var, state="readonly"
+        )
         self.target_entry.grid(row=9, column=1, sticky="ew", pady=3)
 
         ttk.Button(main, text="Конвертировать платёж", command=self.convert).grid(
@@ -82,7 +98,9 @@ class CurrencyConverterApp(tk.Tk):
         )
 
         # Лог
-        ttk.Label(main, text="Лог действий:").grid(row=13, column=0, columnspan=2, sticky="w")
+        ttk.Label(main, text="Лог действий:").grid(
+            row=13, column=0, columnspan=2, sticky="w"
+        )
         self.log_text = tk.Text(main, height=8, state="disabled")
         self.log_text.grid(row=14, column=0, columnspan=2, sticky="nsew", pady=3)
         main.rowconfigure(14, weight=1)

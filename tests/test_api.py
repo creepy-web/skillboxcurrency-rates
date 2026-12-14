@@ -69,6 +69,8 @@ def test_fetch_rates_malformed_json(capsys):
 
 
 def test_fetch_rates_ssl_error(capsys):
-    with patch("api.requests.get", side_effect=requests.exceptions.SSLError("ошибка SSL")):
+    with patch(
+        "api.requests.get", side_effect=requests.exceptions.SSLError("ошибка SSL")
+    ):
         assert api.fetch_rates() == {}
     assert "Ошибка получения курсов" in capsys.readouterr().out
