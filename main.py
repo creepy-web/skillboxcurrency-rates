@@ -1,9 +1,9 @@
 import tkinter as tk
-from tkinter import ttk
 from datetime import datetime
+from tkinter import ttk
 
 from api import fetch_rates
-from db import init_db, save_rate, get_saved_rate
+from db import get_saved_rate, init_db, save_rate
 
 
 def fmt(value: float) -> str:
@@ -43,8 +43,12 @@ class CurrencyConverterApp(tk.Tk):
         ttk.Label(main, text="Срок (месяцев):").grid(row=1, column=0, sticky="w", pady=3)
         ttk.Entry(main, textvariable=self.loan_time_var).grid(row=1, column=1, sticky="ew", pady=3)
 
-        ttk.Label(main, text="Процентная ставка (% годовых):").grid(row=2, column=0, sticky="w", pady=3)
-        ttk.Entry(main, textvariable=self.annual_interest_var).grid(row=2, column=1, sticky="ew", pady=3)
+        ttk.Label(main, text="Процентная ставка (% годовых):").grid(
+            row=2, column=0, sticky="w", pady=3
+        )
+        ttk.Entry(main, textvariable=self.annual_interest_var).grid(
+            row=2, column=1, sticky="ew", pady=3
+        )
 
         ttk.Button(main, text="Рассчитать кредит", command=self.calculate_loan).grid(
             row=3, column=0, columnspan=2, pady=8
@@ -131,7 +135,7 @@ class CurrencyConverterApp(tk.Tk):
         self.interest_label.config(text=f"Переплата: {fmt(overpayment)} ₽")
         self.log("Кредит рассчитан")
 
-      def convert(self):
+    def convert(self):
         if self.monthly_payment is None:
             self.log("Сначала рассчитайте кредит")
             return
