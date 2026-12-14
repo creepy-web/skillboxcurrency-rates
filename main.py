@@ -113,13 +113,6 @@ class CurrencyConverterApp(tk.Tk):
         self.log_text.see("end")
         self.log_text.config(state="disabled")
 
-    def is_loan_invalid(self, value: float, message: str) -> bool:
-        """Возвращает True, если значение не больше 0, и пишет сообщение в лог."""
-        if value <= 0:
-            self.log(message)
-            return True
-        return False
-
     def calculate_loan(self):
         try:
             loan = float(self.loan_var.get().replace(",", "."))
@@ -129,11 +122,14 @@ class CurrencyConverterApp(tk.Tk):
             self.log("Ошибка: введите числа в поля ввода")
             return
 
-        if self.is_loan_invalid(loan, "Сумма кредита должна быть больше 0"):
+        if loan <= 0:
+            self.log("Сумма кредита должна быть больше 0")
             return
-        if self.is_loan_invalid(months, "Срок кредита должен быть больше 0"):
+        if months <= 0:
+            self.log("Срок кредита должен быть больше 0")
             return
-        if self.is_loan_invalid(rate, "Процентная ставка должна быть больше 0"):
+        if rate <= 0:
+            self.log("Процентная ставка должна быть больше 0")
             return
 
         # Аннуитетный платёж
