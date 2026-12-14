@@ -131,7 +131,7 @@ class CurrencyConverterApp(tk.Tk):
         self.interest_label.config(text=f"Переплата: {fmt(overpayment)} ₽")
         self.log("Кредит рассчитан")
 
-    def convert(self):
+      def convert(self):
         if self.monthly_payment is None:
             self.log("Сначала рассчитайте кредит")
             return
@@ -141,14 +141,17 @@ class CurrencyConverterApp(tk.Tk):
             self.log("Выберите валюту для конвертации")
             return
 
-        rate = get_saved_rate(target)  # рублей за 1 единицу валюты
-        if rate <= 0:
-            self.log(f"Курс {target} не найден, обновите курсы")
-            return
+        try:
+            rate = get_saved_rate(target)  # рублей за 1 единицу валюты
+            if not rate or rate <= 0:
+                self.log(f"Курс {target} не найден, обновите курсы")
+                return
 
-        result = self.monthly_payment / rate
-        self.result_label.config(text=f"Ежемесячный платёж: {fmt(result)} {target}")
-        self.log(f"Платёж переведён в {target}")
+            result = self.monthly_payment / rate
+            self.result_label.config(text=f"Ежемесячный платёж: {fmt(result)} {target}")
+            self.log(f"Платёж переведён в {target}")
+        except Exception as e:
+            self.log(f"Ошибка конвертации: {e}")
 
     def update_db(self):
         rates = fetch_rates()
